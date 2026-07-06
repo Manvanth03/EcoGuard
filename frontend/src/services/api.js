@@ -1,0 +1,24 @@
+import axios  from "axios";
+
+const API= axios.create({
+    baseURL:"http://127.0.0.1:8000/ecoguard/"
+})
+
+API.interceptors.request.use((config)=>{
+    const token=localStorage.getItem("access")
+    
+
+    if (
+        token &&
+        !config.url.includes("users/login") &&
+        !config.url.includes("users/register") &&
+        !config.url.includes("parks")
+    ) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+
+    return config
+})
+
+export default API
